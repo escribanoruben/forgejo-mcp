@@ -152,8 +152,9 @@ scoping gratis.
 
 - CI en cada push/PR: tests, `go mod tidy`, escaneo de secretos con
   **gitleaks** (historial completo) y build.
-- Release en cada tag `v*` con GoReleaser: binarios multiplataforma,
-  imagen Docker multiarch en `ghcr.io`, y actualización automática del tap
-  de Homebrew y del bucket de Scoop.
+- Release en cada tag `v*` con GoReleaser: binarios multiplataforma e
+  imagen Docker multiarch en `ghcr.io`. Tras el release,
+  `make package VERSION=x.y.z` actualiza el tap de Homebrew y el bucket de
+  Scoop (mismo flujo manual que `odoo_mcp`).
 - Para publicar: `make release VERSION=0.1.0` (o `./scripts/release.sh`).
 - Checklist pre-publicación: [docs/PUBLIC-REPO-CHECKLIST.md](docs/PUBLIC-REPO-CHECKLIST.md).

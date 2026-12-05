@@ -2,7 +2,7 @@ BINARY := forgejo-mcp
 
 -include Makefile.local
 
-.PHONY: help build test leaks install check release
+.PHONY: help build test leaks install check release package
 
 help:
 	@echo "  make build    Compila ./$(BINARY)"
@@ -11,6 +11,7 @@ help:
 	@echo "  make install  Instala en ~/.local/bin"
 	@echo "  make check    Ejecuta -check con credentials.env de gitea-mcp"
 	@echo "  make release  Crea tag vSEMVER y lo empuja (make release VERSION=0.1.0)"
+	@echo "  make package  Sube fórmula brew + manifest scoop (make package VERSION=0.1.0)"
 
 build:
 	go build -o $(BINARY) .
@@ -37,3 +38,9 @@ check: build
 release:
 	@test -n "$(VERSION)" || { echo "Uso: make release VERSION=0.1.0" >&2; exit 1; }
 	./scripts/release.sh $(VERSION)
+
+# Tras cada release: fórmula y manifest en homebrew-tap/scoop-bucket
+# (patrón odoo_mcp). DRY_RUN=1 para ver los ficheros sin subirlos.
+package:
+	@test -n "$(VERSION)" || { echo "Uso: make package VERSION=0.1.0" >&2; exit 1; }
+	./scripts/update-packaging.sh $(VERSION)

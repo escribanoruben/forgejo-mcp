@@ -50,18 +50,19 @@ correo personal.
 ## Distribución
 
 - **Binarios**: GitHub Releases (GoReleaser en cada tag).
-- **Homebrew**: `brew install escribanoruben/tap/forgejo-mcp` (tap `homebrew-tap`, pipe `homebrews` de GoReleaser).
-- **Scoop**: `scoop bucket add escribanoruben https://github.com/escribanoruben/scoop-bucket && scoop install forgejo-mcp` (bucket `scoop-bucket`, pipe `scoops`).
+- **Homebrew**: `brew install escribanoruben/tap/forgejo-mcp`
+  (fórmula en `homebrew-tap`, actualizada con `make package`).
+- **Scoop**: `scoop bucket add escribanoruben https://github.com/escribanoruben/scoop-bucket && scoop install forgejo-mcp`
+  (manifest en `scoop-bucket`, con autoupdate desde checksums).
 - **Script**: `curl -fsSL .../scripts/install-binary.sh | sh` (ver README).
 - **Docker**: `ghcr.io/escribanoruben/forgejo-mcp`.
 
-Requisitos previos del release automatizado (crear antes del primer tag):
+Flujo por release:
 
-1. Repo `escribanoruben/homebrew-tap` con carpeta `Formula/`.
-2. Repo `escribanoruben/scoop-bucket` con carpeta `bucket/`.
-3. Secrets en GitHub: `HOMEBREW_TAP_TOKEN` y `SCOOP_BUCKET_TOKEN`
-   (fine-grained, `contents: write` sobre el repo correspondiente).
-   Si faltan, GoReleaser salta esos pipes sin romper el release.
+```bash
+make release VERSION=0.1.0   # tag → CI: binarios + Docker + ghcr
+make package VERSION=0.1.0   # fórmula brew + manifest scoop (DRY_RUN=1 para ver)
+```
 
 ## Tras publicar
 

@@ -26,11 +26,6 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Tokens para empujar fórmula/manifest a los repos de empaquetado
-          # (crearlos como secrets finos con permiso contents:write sobre
-          # homebrew-tap y scoop-bucket; si no existen, GoReleaser los salta).
-          HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          SCOOP_BUCKET_GITHUB_TOKEN: ${{ secrets.SCOOP_BUCKET_TOKEN }}
 
   docker:
     runs-on: ubuntu-latest

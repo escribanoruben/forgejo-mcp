@@ -1,7 +1,7 @@
 # Binarios en cada tag v* (workflow release.yml). Imagen Docker: job docker aparte.
-# Los pipes `homebrews` y `scoops` actualizan el tap/bucket en cada release;
-# requieren los repos escribanoruben/homebrew-tap y escribanoruben/scoop-bucket
-# y los secrets HOMEBREW_TAP_TOKEN / SCOOP_BUCKET_TOKEN (si faltan, se saltan).
+# Fórmula Homebrew y manifest Scoop: repos escribanoruben/homebrew-tap y
+# escribanoruben/scoop-bucket, actualizados a mano tras cada release con
+# `make package VERSION=x.y.z` (scripts/update-packaging.sh, patrón odoo_mcp).
 version: 2
 
 project_name: forgejo-mcp
@@ -58,25 +58,3 @@ release:
     name: forgejo-mcp
   draft: false
   prerelease: auto
-
-homebrews:
-  - ids:
-      - default
-    repository:
-      owner: escribanoruben
-      name: homebrew-tap
-      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
-    directory: Formula
-    homepage: "https://github.com/escribanoruben/forgejo-mcp"
-    description: "Servidor MCP stdio para Forgejo/Gitea: issues, PRs, repo y labels con scoping por repo."
-
-scoops:
-  - ids:
-      - default
-    repository:
-      owner: escribanoruben
-      name: scoop-bucket
-      token: "{{ .Env.SCOOP_BUCKET_TOKEN }}"
-    directory: bucket
-    homepage: "https://github.com/escribanoruben/forgejo-mcp"
-    description: "Servidor MCP stdio para Forgejo/Gitea: issues, PRs, repo y labels con scoping por repo."
