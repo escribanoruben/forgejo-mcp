@@ -1,0 +1,16 @@
+# Binario
+forgejo-mcp
+*.test
+
+# Credenciales locales (usar config.example.toml)
+config.toml
+.env
+.env.*
+
+# MCP / IDE local (config de clientes: ver README)
+.cursor/mcp.json
+opencode.json
+opencode.jsonc
+
+# Variaciones locales del Makefile (tokens de check, etc.)
+Makefile.local

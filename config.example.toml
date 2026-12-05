@@ -1,0 +1,20 @@
+# Copia a ~/.config/forgejo-mcp/config.toml (o la ruta de -config / $FORGEJO_MCP_CONFIG).
+
+[forgejo]
+# URL del servidor Forgejo (sin barra final).
+host = "https://forgejo.ejemplo.com"
+# PAT solo para MCP (permisos issue + repository). Vacío = GITEA_ACCESS_TOKEN
+# o FORGEJO_MCP_TOKEN en el entorno.
+token = ""
+# Timeout de las peticiones HTTP a la API (segundos).
+timeout_secs = 30
+
+[scoping]
+# origin (recomendado): el repo permitido se deduce del origin git de la
+#   carpeta desde la que arranca la sesión del cliente (opencode, cursor...).
+#   Los métodos de sesión (opencode, cursor-cli) lanzan el servidor con el
+#   cwd del workspace, así que cada sesión solo ve su repo.
+# fixed: lista fija en `allowed`.
+# all: sin restricción (pide owner/repo en cada tool).
+mode = "origin"
+allowed = []

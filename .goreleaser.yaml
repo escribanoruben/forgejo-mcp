@@ -1,0 +1,82 @@
+# Binarios en cada tag v* (workflow release.yml). Imagen Docker: job docker aparte.
+# Los pipes `homebrews` y `scoops` actualizan el tap/bucket en cada release;
+# requieren los repos escribanoruben/homebrew-tap y escribanoruben/scoop-bucket
+# y los secrets HOMEBREW_TAP_TOKEN / SCOOP_BUCKET_TOKEN (si faltan, se saltan).
+version: 2
+
+project_name: forgejo-mcp
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - id: forgejo-mcp
+    main: .
+    binary: forgejo-mcp
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w
+      - -X main.serverVersion={{.Version}}
+
+archives:
+  - id: default
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - config.example.toml
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums-{{ .Version }}.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^chore(\\(|:)"
+      - "^ci(\\(|:)"
+
+release:
+  github:
+    owner: escribanoruben
+    name: forgejo-mcp
+  draft: false
+  prerelease: auto
+
+homebrews:
+  - ids:
+      - default
+    repository:
+      owner: escribanoruben
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: "https://github.com/escribanoruben/forgejo-mcp"
+    description: "Servidor MCP stdio para Forgejo/Gitea: issues, PRs, repo y labels con scoping por repo."
+
+scoops:
+  - ids:
+      - default
+    repository:
+      owner: escribanoruben
+      name: scoop-bucket
+      token: "{{ .Env.SCOOP_BUCKET_TOKEN }}"
+    directory: bucket
+    homepage: "https://github.com/escribanoruben/forgejo-mcp"
+    description: "Servidor MCP stdio para Forgejo/Gitea: issues, PRs, repo y labels con scoping por repo."

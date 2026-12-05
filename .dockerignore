@@ -1,0 +1,8 @@
+.git
+.github
+.cursor
+forgejo-mcp
+*.test
+config.toml
+Makefile.local
+scripts
